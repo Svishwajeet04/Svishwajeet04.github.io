@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Vishwejeet Singh — Full-Stack Software Engineer. Distributed systems, AI agents & ETL pipelines. Gaming-themed developer portfolio." />
+  <title>VISHWEJEET SINGH · PLAYER ONE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👾</text></svg>" />
+</head>
+<body>
+  <!-- Animated background canvas -->
+  <canvas id="bg-canvas"></canvas>
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <!-- BOOT / PRESS START SCREEN -->
+  <section id="boot" class="boot">
+    <div class="boot__inner">
+      <div class="boot__logo">👾</div>
+      <pre class="boot__title">V S — DEV.EXE</pre>
+      <div class="boot__loadwrap">
+        <div class="boot__loadlabel"><span id="boot-status">LOADING ASSETS</span><span id="boot-pct">0%</span></div>
+        <div class="boot__bar"><div class="boot__fill" id="boot-fill"></div></div>
+      </div>
+      <button class="press-start" id="press-start" hidden>▶ PRESS START</button>
+    </div>
+  </section>
+
+  <!-- HUD top bar -->
+  <header class="hud" id="hud" hidden>
+    <div class="hud__left">
+      <span class="hud__coin">🪙 <strong id="coin-count">00</strong></span>
+      <span class="hud__lives">❤️❤️❤️</span>
+    </div>
+    <nav class="hud__nav">
+      <a href="#hero" class="active">START</a>
+      <a href="#stats">STATS</a>
+      <a href="#skills">SKILLS</a>
+      <a href="#quests">QUESTS</a>
+      <a href="#contact">CONNECT</a>
+    </nav>
+    <div class="hud__right">
+      <a href="Vishwejeet_June_26.pdf" class="hud__resume" download>⤓ RESUME</a>
+    </div>
+  </header>
+
+  <main id="game" hidden>
+
+    <!-- HERO -->
+    <section id="hero" class="hero section">
+      <div class="hero__grid">
+        <div class="hero__text">
+          <p class="kicker">▸ PLAYER ONE HAS ENTERED</p>
+          <h1 class="hero__name" data-glitch="VISHWEJEET SINGH">VISHWEJEET&nbsp;SINGH</h1>
+          <p class="hero__class">CLASS: <span class="accent">FULL-STACK ENGINEER</span> · LVL <span class="accent">99</span></p>
+          <p class="hero__tag" id="typed"></p>
+          <div class="hero__cta">
+            <a href="#quests" class="btn btn--primary">▶ VIEW QUEST LOG</a>
+            <a href="#contact" class="btn btn--ghost">⚡ CHALLENGE ME</a>
+          </div>
+          <div class="hero__meta">
+            <span>🎮 3.5+ YRS XP</span>
+            <span>🌐 GOLANG · JAVA · RUBY · PYTHON</span>
+            <span>📍 BANGALORE, IN</span>
+          </div>
+        </div>
+
+        <div class="hero__card">
+          <div class="char-card">
+            <div class="char-card__scan"></div>
+            <div class="char-card__avatar">
+              <span class="char-card__pixel">🦾</span>
+            </div>
+            <div class="char-card__name">VISHWEJEET "VIBE-CODER" SINGH</div>
+            <div class="char-card__role">SDE-II · DISTRIBUTED SYSTEMS</div>
+            <ul class="char-card__bars">
+              <li><label>BACKEND</label><div class="bar"><i style="--v:95%"></i></div></li>
+              <li><label>AI / AGENTS</label><div class="bar"><i style="--v:90%"></i></div></li>
+              <li><label>DATA / ETL</label><div class="bar"><i style="--v:92%"></i></div></li>
+              <li><label>SYSTEM DESIGN</label><div class="bar"><i style="--v:88%"></i></div></li>
+            </ul>
+            <div class="char-card__id">ID#2204 · CSE · ITS ENGG COLLEGE</div>
+          </div>
+        </div>
+      </div>
+      <div class="scroll-hint">▼ SCROLL TO CONTINUE</div>
+    </section>
+
+    <!-- STATS -->
+    <section id="stats" class="section">
+      <h2 class="section__title" data-num="01">PLAYER STATS</h2>
+      <div class="stats-grid" id="stats-grid">
+        <div class="stat" data-target="3" data-suffix="+ YRS"><div class="stat__num">0</div><div class="stat__label">EXPERIENCE</div><div class="stat__bar"><i style="--v:80%"></i></div></div>
+        <div class="stat" data-target="50" data-suffix="M+"><div class="stat__num">0</div><div class="stat__label">DAILY EVENTS PROCESSED</div><div class="stat__bar"><i style="--v:96%"></i></div></div>
+        <div class="stat" data-target="100" data-suffix="K+"><div class="stat__num">0</div><div class="stat__label">IoT DEVICES STREAMED</div><div class="stat__bar"><i style="--v:90%"></i></div></div>
+        <div class="stat" data-target="4" data-suffix=""><div class="stat__num">0</div><div class="stat__label">BOSS BATTLES (COMPANIES)</div><div class="stat__bar"><i style="--v:70%"></i></div></div>
+        <div class="stat" data-target="40" data-suffix="%"><div class="stat__num">0</div><div class="stat__label">FASTER ONBOARDING (FRAMEWORKS)</div><div class="stat__bar"><i style="--v:60%"></i></div></div>
+        <div class="stat" data-target="5" data-suffix=" LANGS"><div class="stat__num">0</div><div class="stat__label">LANGUAGES MASTERED</div><div class="stat__bar"><i style="--v:85%"></i></div></div>
+      </div>
+    </section>
+
+    <!-- SKILLS / INVENTORY -->
+    <section id="skills" class="section">
+      <h2 class="section__title" data-num="02">INVENTORY &amp; ABILITIES</h2>
+      <p class="section__sub">Equipped loadout — hover an item to inspect.</p>
+      <div class="inv-grid" id="inv-grid"><!-- injected by JS --></div>
+    </section>
+
+    <!-- QUESTS / EXPERIENCE -->
+    <section id="quests" class="section">
+      <h2 class="section__title" data-num="03">QUEST LOG · CAMPAIGN</h2>
+      <p class="section__sub">Completed missions, sorted by most recent.</p>
+      <div class="quests" id="quests"><!-- injected by JS --></div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="edu" class="section">
+      <h2 class="section__title" data-num="04">ORIGIN STORY</h2>
+      <div class="edu-card">
+        <div class="edu-card__icon">🎓</div>
+        <div>
+          <h3>ITS Engineering College — Greater Noida, UP</h3>
+          <p>B.Tech, Computer Science &amp; Engineering · 2018 – 2022</p>
+          <p class="edu-card__cgpa">SCORE: <span class="accent">7.8 CGPA</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section">
+      <h2 class="section__title" data-num="05">CONNECT · CO-OP MODE</h2>
+      <div class="console">
+        <div class="console__bar"><span></span><span></span><span></span> ~/connect</div>
+        <div class="console__body" id="console-body"></div>
+        <div class="console__links">
+          <a href="mailto:singhvishwejeet04@gmail.com" class="btn btn--primary">✉ EMAIL</a>
+          <a href="https://linkedin.com/in/singh-vishwejeet" target="_blank" rel="noopener" class="btn btn--ghost">in LINKEDIN</a>
+          <a href="https://github.com/Svishwajeet04" target="_blank" rel="noopener" class="btn btn--ghost">⌥ GITHUB</a>
+          <a href="tel:+918005377342" class="btn btn--ghost">☎ +91 80053 77342</a>
+        </div>
+      </div>
+      <footer class="footer">
+        <p>© 2026 VISHWEJEET SINGH · INSERT COIN TO CONTINUE</p>
+        <p class="footer__small">Built with vanilla HTML/CSS/JS · No frameworks were harmed.</p>
+      </footer>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
