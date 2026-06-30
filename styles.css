@@ -14,6 +14,7 @@
   --neon-4:    #7b5cff;   /* purple      */
   --line:      rgba(0,245,212,.22);
   --glow:      0 0 14px rgba(0,245,212,.55);
+  --glow-soft: 0 0 6px rgba(0,245,212,.35);
   --pixel:     'Press Start 2P', monospace;
   --term:      'VT323', monospace;
   --body:      'Rajdhani', system-ui, sans-serif;
@@ -37,12 +38,12 @@ body {
 
 .scanlines {
   position: fixed; inset: 0; z-index: 2; pointer-events: none;
-  background: repeating-linear-gradient(0deg, rgba(0,0,0,.18) 0 1px, transparent 1px 3px);
-  mix-blend-mode: multiply; opacity: .5;
+  background: repeating-linear-gradient(0deg, rgba(0,0,0,.12) 0 1px, transparent 1px 4px);
+  mix-blend-mode: multiply; opacity: .22;
 }
 .vignette {
   position: fixed; inset: 0; z-index: 2; pointer-events: none;
-  background: radial-gradient(120% 100% at 50% 0%, transparent 55%, rgba(0,0,0,.75) 100%);
+  background: radial-gradient(120% 100% at 50% 0%, transparent 60%, rgba(0,0,0,.6) 100%);
 }
 
 main, .hud { position: relative; z-index: 3; }
@@ -59,7 +60,7 @@ main, .hud { position: relative; z-index: 3; }
 .boot__logo { font-size: 64px; filter: drop-shadow(var(--glow)); animation: float 2.6s ease-in-out infinite; }
 .boot__title {
   font-family: var(--pixel); color: var(--neon); font-size: clamp(14px, 4vw, 22px);
-  margin: 18px 0 26px; letter-spacing: 2px; text-shadow: var(--glow);
+  margin: 18px 0 26px; letter-spacing: 2px; text-shadow: var(--glow-soft);
 }
 .boot__loadlabel {
   display: flex; justify-content: space-between; font-family: var(--term);
@@ -137,11 +138,11 @@ main, .hud { position: relative; z-index: 3; }
 /* ---------- HERO ---------- */
 .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding-top: 100px; }
 .hero__grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(24px, 5vw, 60px); align-items: center; }
-.kicker { font-family: var(--pixel); font-size: 11px; color: var(--neon-2); letter-spacing: 2px; margin-bottom: 18px; text-shadow: 0 0 10px var(--neon-2); }
+.kicker { font-family: var(--pixel); font-size: 11px; color: var(--neon-2); letter-spacing: 2px; margin-bottom: 18px; text-shadow: 0 0 5px rgba(255,46,151,.4); }
 .hero__name {
-  font-family: var(--pixel); font-size: clamp(26px, 6vw, 56px); line-height: 1.12;
+  font-family: var(--pixel); font-size: clamp(24px, 5.4vw, 50px); line-height: 1.2;
   color: #fff; letter-spacing: 1px;
-  text-shadow: 3px 3px 0 var(--neon-2), -2px -2px 0 var(--neon);
+  text-shadow: 2px 2px 0 var(--neon-2);
 }
 .hero__class { font-size: clamp(16px, 2.4vw, 22px); color: var(--muted); margin: 18px 0 14px; letter-spacing: 1px; }
 .hero__class .accent { font-weight: 700; }
@@ -191,7 +192,7 @@ main, .hud { position: relative; z-index: 3; }
 .char-card__role { text-align: center; color: var(--muted); font-family: var(--term); font-size: 19px; margin: 6px 0 18px; letter-spacing: 1px; }
 .char-card__bars { list-style: none; display: grid; gap: 12px; }
 .char-card__bars li { display: grid; grid-template-columns: 110px 1fr; gap: 10px; align-items: center; }
-.char-card__bars label { font-family: var(--pixel); font-size: 8px; color: var(--muted); }
+.char-card__bars label { font-family: var(--pixel); font-size: 9px; line-height: 1.4; color: var(--muted); }
 .char-card__id { margin-top: 18px; text-align: center; font-family: var(--term); font-size: 16px; color: var(--neon-4); letter-spacing: 1px; }
 
 .bar { height: 12px; background: #02040c; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; }
@@ -205,7 +206,7 @@ main, .hud { position: relative; z-index: 3; }
   border-radius: 12px; padding: 24px 22px; transition: transform .2s, box-shadow .2s, border-color .2s;
 }
 .stat:hover { transform: translateY(-5px); border-color: var(--neon); box-shadow: 0 0 24px rgba(0,245,212,.25); }
-.stat__num { font-family: var(--pixel); font-size: clamp(20px, 3.4vw, 30px); color: var(--neon); text-shadow: var(--glow); }
+.stat__num { font-family: var(--pixel); font-size: clamp(20px, 3.4vw, 30px); color: var(--neon); text-shadow: var(--glow-soft); }
 .stat__label { font-size: 16px; color: var(--muted); margin: 8px 0 14px; letter-spacing: .5px; text-transform: uppercase; }
 .stat__bar { height: 8px; background: #02040c; border-radius: 20px; overflow: hidden; }
 .stat__bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--neon-2), var(--neon-4)); transition: width 1.2s ease; }
@@ -220,7 +221,7 @@ main, .hud { position: relative; z-index: 3; }
 }
 .inv:hover { transform: translateY(-6px) scale(1.03); border-color: var(--rarity, var(--neon)); box-shadow: 0 0 22px var(--rarity, var(--neon)); }
 .inv__icon { font-size: 30px; filter: drop-shadow(0 0 8px var(--rarity, var(--neon))); }
-.inv__name { font-family: var(--pixel); font-size: 8px; color: var(--ink); margin: 12px 0 8px; line-height: 1.5; min-height: 2.6em; display: flex; align-items: center; justify-content: center; }
+.inv__name { font-family: var(--pixel); font-size: 9px; color: var(--ink); margin: 12px 0 8px; line-height: 1.7; min-height: 2.6em; display: flex; align-items: center; justify-content: center; }
 .inv__tag { font-family: var(--term); font-size: 15px; letter-spacing: 1px; color: var(--rarity, var(--neon)); text-transform: uppercase; }
 .inv__items { font-family: var(--term); font-size: 16px; color: var(--muted); margin-top: 6px; line-height: 1.35; }
 
