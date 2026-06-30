@@ -2,7 +2,7 @@
 
 A retro-arcade / RPG themed developer portfolio. Vanilla HTML/CSS/JS — no build step, no frameworks.
 
-**Live:** https://Svishwajeet04.github.io/portfolio/
+**Live:** https://Svishwajeet04.github.io/
 
 ## Features
 - `PRESS START` boot screen with loading sequence
