@@ -115,8 +115,9 @@ main, .hud { position: relative; z-index: 3; }
 .hud__resume:hover { transform: translateY(-2px); background: var(--neon-4); }
 
 @media (max-width: 720px) {
+  .hud { justify-content: flex-end; }
   .hud__left { display: none; }
-  .hud__nav a { font-size: 8px; }
+  .hud__nav { display: none; }
 }
 
 /* ---------- layout ---------- */
